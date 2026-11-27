@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e1b2e 0%, #0f0e17 100%);
+      color: #fffffe;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Partículas suaves de fondo */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.2), transparent),
+        radial-gradient(2px 2px at 80px 120px, rgba(255,182,193,0.25), transparent),
+        radial-gradient(1.5px 1.5px at 150px 60px, rgba(255,255,255,0.15), transparent);
+      background-size: 200px 200px;
+      animation: floatBg 25s linear infinite;
+    }
+
+    @keyframes floatBg {
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    /* Pantalla inicial (Sobre/Botón) */
+    .intro-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      padding: 40px 28px;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: all 0.6s ease;
+    }
+
+    .intro-box.hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      display: none;
+    }
+
+    .date-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f3a6b8;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .intro-box h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .intro-box p {
+      font-size: 0.95rem;
+      color: #a7a9be;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #e5738c 0%, #c8506b 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(229, 115, 140, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(229, 115, 140, 0.5);
+    }
+
+    /* Carta desplegada */
+    .letter-card {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      padding: 36px 28px;
+      border-radius: 24px;
+      text-align: left;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .letter-card.visible {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .letter-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: #f8b4c4;
+      font-weight: 600;
+    }
+
+    .letter-header span {
+      font-size: 0.82rem;
+      color: #a7a9be;
+    }
+
+    .letter-body p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #e4e4ec;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .letter-body p strong {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .closing-note {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+      color: #b8b9cc;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .signature {
+      margin-top: 16px;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #f3a6b8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="container">
+    <!-- Pantalla 1: Antes de abrir -->
+    <div class="intro-box" id="introBox">
+      <div class="date-tag">26 de Noviembre</div>
+      <h1>Llegué un poco tarde...</h1>
+      <p>Pero no quería que terminara el día sin dejarte estas palabras.</p>
+      <button class="open-btn" onclick="abrirCarta()">Abrir mensaje</button>
+    </div>
+
+    <!-- Pantalla 2: La carta -->
+    <div class="letter-card" id="letterCard">
+      <div class="letter-header">
+        <h2>Feliz cumpleaños, [COCODRILO]</h2>
+        <span>Con cariño y sinceridad</span>
+      </div>
+
+      <div class="letter-body">
+        <p>
+          Primero que nada, <strong>perdóname por el retraso</strong>. Se me pasó la hora y de verdad lamento no haber estado pendiente desde temprano en un día tan especial para ti.
+        </p>
+        <p>
+          A pesar de la distancia y de que ya sea tarde, no quería dejar pasar tu cumpleaños sin desearte lo mejor del mundo: que tengas salud, tranquilidad y que se te cumpla todo lo bonito que te propongas este nuevo año de vida.
+        </p>
+        <p>
+          Solo quería que supieras que <strong>te quiero mucho</strong> y que siempre voy a desear que estés bien.
+        </p>
+
+        <div class="closing-note">
+          Recibe este pequeño detalle con cariño. Después de esto no te molesto más, solo quería cumplir con desearte un feliz día y dejarte tranquila.
+        </div>
+
+        <div class="signature">Cuídate mucho.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function abrirCarta() {
+      const intro = document.getElementById('introBox');
+      const letter = document.getElementById('letterCard');
+      
+      intro.classList.add('hidden');
+      setTimeout(() => {
+        letter.classList.add('visible');
+      }, 150);
+    }
+  </script>
+
+</body>
+</html>
